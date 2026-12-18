@@ -1,0 +1,12 @@
+assets/
+outputs/
+models/
+.env*
+.venv/
+configs/*.local.*
+__pycache__/
+.DS_Store
+*.safetensors
+*.ckpt
+*.pth
+*.pkl

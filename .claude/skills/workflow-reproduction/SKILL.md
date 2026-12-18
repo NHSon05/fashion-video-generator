@@ -75,7 +75,7 @@ Estimate the cost from gate 2, which is about 20 times its render time, and get 
 
 ## What gets recorded
 
-`experiments/<time>-<name>/` holds `record.json`, `run.log` and, if code changed, `code.diff`. The wrapper fills in
+`experiments/runs/<time>-<name>/` holds `record.json`, `run.log` and, if code changed, `code.diff`. The wrapper fills in
 command, commit, script settings and seed, packages, GPU, duration, peak VRAM, estimated cost and output hashes. Add the
 quality section with `fashion-video-evaluator`.
 
@@ -85,8 +85,8 @@ run on that machine. `succeeded` needs exit code 0, every tensor file of the req
 SHA-256, and readable outputs. It says nothing about quality.
 
 `model.requested` is what you asked for. `model.loaded` lists files the command really opened, seen through a small hook
-(`scripts/provenance/`) added by `PYTHONPATH`. Opening a file is strong evidence of loading it, not proof. ONNX and
-tokenizer files open outside Python and are not listed.
+(`scripts/provenance/`) added by `PYTHONPATH`. Opening a file is strong evidence of loading it, not proof. ONNX files
+are seen when ONNX Runtime opens them, not OpenCV. Tokenizer files open outside Python and are not listed.
 
 Limits: peak VRAM is sampled once a second for the whole GPU, so short spikes can be missed and other processes
 count. The first run hashes all weights before starting, which takes minutes for 14B. Untracked files such as

@@ -1,7 +1,7 @@
 """Started by record_run.py inside the recorded command: list the model files it opens for reading.
 
 Upstream code stays unchanged. torch.load opens files through Python, which the audit hook sees. safetensors opens them
-in Rust, so its entry point is wrapped as well.
+in Rust and ONNX Runtime in C++, so their entry points are wrapped as well.
 """
 import os
 import sys
@@ -40,6 +40,18 @@ if LOG:
             return original(filename, *args, **kwargs)
 
         safetensors.safe_open = safe_open
+    try:
+        import onnxruntime
+    except ImportError:
+        pass
+    else:
+        class InferenceSession(onnxruntime.InferenceSession):
+            def __init__(self, path_or_bytes, *args, **kwargs):
+                if isinstance(path_or_bytes, (str, os.PathLike)):
+                    note(path_or_bytes)
+                super().__init__(path_or_bytes, *args, **kwargs)
+
+        onnxruntime.InferenceSession = InferenceSession
 
 # Give way to the environment's own sitecustomize, if it has one.
 here = os.path.dirname(os.path.abspath(__file__))

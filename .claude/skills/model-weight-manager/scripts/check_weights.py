@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Check model files against the pinned manifest, studio/models.json. Reads only, never downloads."""
+"""Check model files against the pinned manifest, configs/models.yaml. Reads only, never downloads."""
 import argparse
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from studio import checkpoints
-from studio.errors import TryOnError
+from scripts import checkpoints
+from scripts.checkpoints import ModelError
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -20,7 +20,7 @@ if __name__ == "__main__":
     for name, entry in model["files"].items():
         try:
             checkpoints.verify(folder / name, entry, hashes=args.hash)
-        except TryOnError as error:
+        except ModelError as error:
             bad += 1
             print(f"{'MISSING  ' if error.code == 'missing_model' else 'MISMATCH '} {name}")
     print(f"{model['repo']}@{model['revision'][:12]}  license: {model['license']}")

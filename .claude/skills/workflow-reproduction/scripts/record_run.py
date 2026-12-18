@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one inference command unchanged and keep experiments/<id>/record.json beside its log.
+"""Run one inference command unchanged and keep experiments/runs/<id>/record.json beside its log.
 
 The record exists before the command starts. Its status is one of:
   running       not finished yet
@@ -28,8 +28,8 @@ from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(PROJECT))
-from studio import checkpoints
-from studio.errors import TryOnError
+from scripts import checkpoints
+from scripts.checkpoints import ModelError
 
 HOST = hashlib.sha256(platform.node().encode()).hexdigest()[:12]  # records are committed, so no computer name
 PROVENANCE = Path(__file__).resolve().with_name("provenance")
@@ -127,7 +127,7 @@ def loaded_model(requested, folder, opened):
                 loaded[expected[path]] = entries[expected[path]]["sha256"]
                 continue
             digest = checkpoints.sha256(path)
-        except (OSError, TryOnError) as error:
+        except (OSError, ModelError) as error:
             problems.append(f"loaded model file could not be verified: {path}: {error}")
             continue
         others[str(path)] = {"sha256": digest, "pinned_as": known.get(digest)}
@@ -170,7 +170,7 @@ def main(argv=None):
     parser.add_argument("--gpu-usd-per-hour", type=float, help="price shown at deployment")
     parser.add_argument("--outputs", type=Path, default=Path("samples"))
     parser.add_argument("--expect", action="append", default=[], metavar="GLOB", help="a new file in --outputs must match; repeatable")
-    parser.add_argument("--records", type=Path, default=PROJECT / "experiments")
+    parser.add_argument("--records", type=Path, default=PROJECT / "experiments/runs")
     parser.add_argument("command", nargs=argparse.REMAINDER, help="-- python <script> ...")
     args = parser.parse_args(argv)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
@@ -240,7 +240,7 @@ def main(argv=None):
             code = process.wait()
     except Interrupted as error:
         status, problems = "interrupted", [f"stopped by {error}"]
-    except TryOnError as error:
+    except ModelError as error:
         problems = [f"{error.code}: {error.details.get('path', '')} {error}"]
     except Exception as error:
         problems = [f"{type(error).__name__}: {error}"]

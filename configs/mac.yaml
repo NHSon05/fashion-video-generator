@@ -4,6 +4,9 @@ comfyui:
   version: v0.49.2
   commit: 7eab59be245c66aeed421b7999020c748e44399a
   requirements: configs/comfyui-mac-requirements.txt
-  custom_nodes: []
+  custom_nodes:
+    - repository: https://github.com/Fannovel16/comfyui_controlnet_aux.git
+      commit: 31f5a0558a8453ba1305d5fc10b4f75ed8f82b7c
+      license: Apache-2.0  # code only; weights are licensed separately
 python: "3.12.9"
 device: mps

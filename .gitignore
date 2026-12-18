@@ -29,3 +29,5 @@ docs/fashion-video-ai-plan.html
 *.jpeg
 *.webp
 .claude/settings.local.json
+# may contain local paths; record.json is the committed record
+experiments/runs/*/run.log

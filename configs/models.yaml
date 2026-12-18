@@ -1,0 +1,8 @@
+# Pinned models. Add an entry only after its download is approved. Format:
+# <name>:
+#   repo: <owner/name on huggingface.co>
+#   revision: <full commit>
+#   license: <license>
+#   dir: models/<name>
+#   files:
+#     <path inside dir>: {size: <bytes>, sha256: <hash>}

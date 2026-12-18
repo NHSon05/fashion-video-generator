@@ -12,15 +12,15 @@
 - [x] T001 Create the repo folders, `README.md` and `.gitignore`
 - [x] T002 Install ComfyUI v0.49.2 beside the repo and pin it in `configs/mac.yaml` and `configs/comfyui-mac-requirements.txt`
 - [x] T003 Record local paths in `configs/mac.local.yaml` and point ComfyUI's `extra_model_paths.yaml` at `models/`
-- [ ] T004 Install the DWPose node code (`comfyui_controlnet_aux`) without weights, pin its commit in `configs/mac.yaml`, refresh `configs/comfyui-mac-requirements.txt`, and note any CUDA-only requirement
+- [x] T004 Install the DWPose node code (`comfyui_controlnet_aux`) without weights, pin its commit in `configs/mac.yaml`, refresh `configs/comfyui-mac-requirements.txt`, and note any CUDA-only requirement
 - [x] T005 APPROVAL Commit the setup: `.gitignore`, `.claude/`, `.specify/`, `specs/` and `configs/`, after checking `git status` for private files
 
 ## Phase 2: Foundational (blocks every inference run)
 
-- [ ] T006 Port `checkpoints.py` and `errors.py` from `../Magic-TryOn/studio/` to `scripts/`, reading pins from `configs/models.yaml`, and fix the imports in `.claude/skills/workflow-reproduction/scripts/record_run.py` and `.claude/skills/model-weight-manager/scripts/check_weights.py`
-- [ ] T007 [P] Add `tests/test_checkpoints.py`: missing file, wrong SHA-256 and unpinned pickle are all refused
-- [ ] T008 Write `scripts/run_workflow.py`: start ComfyUI on localhost, submit one API-format workflow, wait, report errors with a nonzero exit code, and stop the server
-- [ ] T009 Add `tests/test_record_run.py` using fake data: a command that cannot start still leaves a record, `print(1)` leaves the loaded model blank, and a model file loaded by a child process is detected
+- [x] T006 Write `scripts/checkpoints.py`, reading pins from `configs/models.yaml`, and fix the imports in `.claude/skills/workflow-reproduction/scripts/record_run.py` and `.claude/skills/model-weight-manager/scripts/check_weights.py`
+- [x] T007 [P] Add `tests/test_checkpoints.py`: missing file, wrong SHA-256 and unpinned pickle are all refused
+- [x] T008 Write `scripts/run_workflow.py`: start ComfyUI on localhost, submit one API-format workflow, wait, report errors with a nonzero exit code, and stop the server
+- [x] T009 Add `tests/test_record_run.py` using fake data: a command that cannot start still leaves a record, `print(1)` leaves the loaded model blank, and a model file loaded by a child process is detected
 
 **Checkpoint**: tests pass and both helper scripts show `--help` without errors.
 
@@ -31,8 +31,8 @@
 ### Inputs (step 02)
 
 - [ ] T010 [US1] Extract the two MP4s embedded in `docs/fashion-video-ai-plan.html` to `assets/motions/` and confirm 49 frames, 16 fps and 288 × 512
-- [ ] T011 [US1] OWNER Confirm that the people in the clips and photos are adults who agreed to try-on use, and note sources in `assets/SOURCES.md`
-- [ ] T012 [US1] OWNER Put one full-body photo of the model in the correct outfit in `assets/persons/`, close to the first pose of clip 01
+- [x] T011 [US1] OWNER Confirm that the people in the two clips are adults who agreed to try-on use, noted in `assets/SOURCES.md`
+- [ ] T012 [US1] OWNER Put one full-body photo of the model in the correct outfit in `assets/persons/`, close to the first pose of clip 01, and confirm consent in `assets/SOURCES.md`
 - [ ] T013 [US1] Crop or pad the photo to 288 × 512 without stretching, and compare its shoulders and hips with pose frame 0 (after T017)
 
 ### Motion (step 03)
@@ -99,7 +99,7 @@
 
 ## Only if needed: rented GPU
 
-- [ ] T044 APPROVAL Write `configs/gpu.yaml`, get a live price, and agree the GPU, time, maximum spend, stop time and footage upload; then run 17 frames before 49, download the results, remove the footage, stop the machine and report the cost
+- [ ] T044 APPROVAL Write `configs/gpu.yaml`, get a live price, and agree the GPU, time, maximum spend, stop time and footage upload; then check that the recorder sees ComfyUI's CUDA-only safetensors loader; run 17 frames before 49, download the results, remove the footage, stop the machine and report the cost
 
 ## Dependencies
 

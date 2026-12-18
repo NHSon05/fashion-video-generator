@@ -26,8 +26,10 @@ Use before a run, before any download, and for every license question.
 
 The preprocessing models `mask` (0.74 GB) and `densepose` (0.26 GB) go in `inference/customize/gen_mask/ckpt/`.
 
-URLs, revisions, sizes and SHA-256 values for all five are in `studio/models.json`. Meta publishes no SHA-256 for
-DensePose; the note in that file says how ours was obtained.
+This repo pins its models in `configs/models.yaml`, which `check_weights.py` reads. The MagicTryOn models are not in it
+yet. Repos, revisions, sizes and SHA-256 values for the three in the table are in the old manifest,
+`.claude/skills/model-weight-manager/references/manifest.json` at commit `a4dd17b` of the Fitmotion GitHub repo. The
+`mask` and `densepose` pins were never committed and must be made again. Meta publishes no SHA-256 for DensePose.
 `MagicTryOn_Turbo` is our folder name; the upstream script expects its own placeholder paths.
 
 ## Workflow

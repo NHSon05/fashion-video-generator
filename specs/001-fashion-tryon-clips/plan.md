@@ -11,7 +11,7 @@ still per dress and sends it through the unchanged A0 graph. MagicTryOn is an op
 
 **Language/Version**: Python 3.12.9
 
-**Primary Dependencies**: ComfyUI v0.49.2 (`configs/mac.yaml`). DWPose and CatVTON custom nodes, not installed yet
+**Primary Dependencies**: ComfyUI v0.49.2 (`configs/mac.yaml`). DWPose custom node. CatVTON is not installed yet
 
 **Storage**: Files. Weights in `models/`, media in `assets/` and `outputs/`, records in `experiments/runs/`
 
@@ -31,22 +31,22 @@ still per dress and sends it through the unchanged A0 graph. MagicTryOn is an op
 
 | Principle | Status |
 |---|---|
-| I. Reproducible | **Blocked**: `record_run.py` cannot run here until T006–T009 are done |
-| II. Pinned models | **Blocked**: `configs/models.yaml` does not exist and `check_weights.py` cannot run |
+| I. Reproducible | Pass: `record_run.py` works and is tested (T006–T009) |
+| II. Pinned models | Ready: pins are added as each download is approved (T014, T019, T027) |
 | III. Mac first | Pass |
-| IV. Consent | Open: the owner must confirm rights (T011) |
+| IV. Consent | Clips confirmed by the owner (T011); photos still to confirm (T012, T025) |
 | V. Human judgment | Pass: review tasks belong to the owner |
 | VI. Smallest change | Pass |
 
-No inference runs until the blocked rows are cleared.
+No inference runs on a photo until its consent is confirmed.
 
 ## Decisions
 
-- **Recorder**: `record_run.py` and `check_weights.py` import `studio`, which exists only in Magic-TryOn. Port the two
-  small modules they use (`checkpoints.py`, `errors.py`) instead of importing across repos.
+- **Recorder**: `record_run.py` and `check_weights.py` import `studio`, which exists only in Magic-TryOn. `scripts/checkpoints.py`
+  replaces the parts they used, so nothing is imported across repos.
 - **Running ComfyUI under the recorder**: the recorder watches one command, but ComfyUI is a server. A small script
   starts the server, submits one workflow, waits and stops it, so model loading happens inside the recorded command.
-  T009 must prove that the recorder sees those loads.
+  Tests prove this on the Mac; on CUDA, ComfyUI can load safetensors another way, so check again there.
 - **Video input**: use the built-in `LoadVideo`; no extra video node pack.
 - **Text encoder**: the ComfyUI template uses UMT5 FP8, a possible problem on MPS. Compare with FP16 before downloading.
 - **Masks**: made by hand for this round, so no automatic segmentation models.
@@ -55,11 +55,12 @@ No inference runs until the blocked rows are cleared.
 
 ```text
 configs/      mac.yaml, comfyui-mac-requirements.txt, models.yaml
-scripts/      checkpoints.py, errors.py, run_workflow.py, check_pose.py
+scripts/      checkpoints.py, run_workflow.py, check_pose.py
 tests/        test_*.py
 workflows/    pose/, animation/, image-tryon/
 experiments/  runs/<id>/record.json, comparison.md, decision.md
 assets/ models/ outputs/   not in git
 ```
 
-**Structure Decision**: keep the existing folders. ComfyUI and Magic-TryOn stay beside this repo.
+**Structure Decision**: keep the existing folders. ComfyUI stays beside this repo. The old Magic-TryOn
+checkout was deleted by the owner on 2026-12-18; step 07 makes a clean one.

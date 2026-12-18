@@ -1,0 +1,9 @@
+# Pinned Mac setup. Paths for this machine go in mac.local.yaml (git-ignored).
+comfyui:
+  repository: https://github.com/comfyanonymous/ComfyUI.git
+  version: v0.49.2
+  commit: 7eab59be245c66aeed421b7999020c748e44399a
+  requirements: configs/comfyui-mac-requirements.txt
+  custom_nodes: []
+python: "3.12.9"
+device: mps

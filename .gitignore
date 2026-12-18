@@ -10,3 +10,22 @@ __pycache__/
 *.ckpt
 *.pth
 *.pkl
+# embeds footage of a person
+docs/fashion-video-ai-plan.html
+# weights, keys and media saved outside the folders above
+*.pt
+*.onnx
+*.bin
+*.gguf
+*.pem
+*.key
+*.mp4
+*.mov
+*.avi
+*.webm
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webp
+.claude/settings.local.json
